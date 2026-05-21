@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* FIFA 26 Inspired Palette */
+  --color-fifa-lime: #C4FF00;
+  --color-fifa-orange: #FF5100;
+  --color-fifa-red: #FF0022;
+  --color-fifa-purple: #A171FF;
+  --color-fifa-blue: #1C38FF;
+  --color-fifa-mint: #40FFA3;
+  --color-fifa-crimson: #5C0000;
+  --color-fifa-green: #004D25;
+
+  /* Remapping old vars to fit new colorful theme */
+  --color-uw-cyan: var(--color-fifa-purple);
+  --color-uw-cyan-dark: var(--color-fifa-blue);
+  --color-uw-pink: var(--color-fifa-red);
+  --color-uw-orange: var(--color-fifa-orange);
+  
+  --color-uw-dark: #111111;
+  --color-uw-gray: #18181B;
+}
+
+@layer utilities {
+  .clipping-text {
+    background: linear-gradient(135deg, #111 25%, #333 25%, #333 50%, #111 50%, #111 75%, #333 75%, #333 100%);
+    background-size: 20px 20px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .spike-bg {
+    background: linear-gradient(45deg, var(--color-fifa-red) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--color-fifa-red) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--color-fifa-red) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--color-fifa-red) 75%);
+    background-size: 40px 40px;
+  }
+
+  .text-mask-bg {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-fifa-lime) 0%,
+      var(--color-fifa-lime) 10%,
+      var(--color-fifa-blue) 10%,
+      var(--color-fifa-blue) 20%,
+      var(--color-fifa-purple) 20%,
+      var(--color-fifa-purple) 30%,
+      var(--color-fifa-red) 30%,
+      var(--color-fifa-red) 40%,
+      var(--color-fifa-orange) 40%,
+      var(--color-fifa-orange) 50%
+    );
+    background-size: 150% 150%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 5s linear infinite;
+  }
+  
+  .concentric-bg {
+      background-image: repeating-radial-gradient(
+        circle at 50% 0%,
+        var(--color-fifa-lime) 0,
+        var(--color-fifa-lime) 40px,
+        var(--color-fifa-blue) 40px,
+        var(--color-fifa-blue) 80px,
+        var(--color-fifa-purple) 80px,
+        var(--color-fifa-purple) 120px,
+        var(--color-fifa-red) 120px,
+        var(--color-fifa-red) 160px,
+        var(--color-fifa-orange) 160px,
+        var(--color-fifa-orange) 200px
+      );
+  }
+  
+  .text-outline-ghost {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(9, 9, 11, 0.1);
+  }
+  
+  .text-outline-cyan {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-fifa-mint);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .holo-shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+}
+
+@keyframes gradient-pan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+body {
+  background-color: var(--color-uw-dark);
+  color: white;
+  overflow-x: hidden;
+}
